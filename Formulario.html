@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Registro de Asistencia</title>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    /* RESET BÁSICO */
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    
+    body {
+      font-family: 'Roboto', sans-serif;
+      background: linear-gradient(135deg, #74ebd5, #ACB6E5);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    /* CONTENEDOR */
+    #seccionFormulario {
+      background: #fff;
+      padding: 40px 30px;
+      border-radius: 15px;
+      width: 100%;
+      max-width: 500px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+      transition: transform 0.3s;
+    }
+
+    #seccionFormulario:hover {
+      transform: translateY(-5px);
+    }
+
+    h1 {
+      text-align: center;
+      color: #333;
+      margin-bottom: 25px;
+      font-size: 28px;
+    }
+
+    h2 {
+      color: #555;
+      font-size: 20px;
+      margin-bottom: 20px;
+      text-align: center;
+    }
+
+    /* LABELS E INPUTS */
+    label {
+      display: block;
+      margin-bottom: 15px;
+      font-weight: 500;
+      color: #444;
+    }
+
+    input:not([type="submit"]), select {
+      width: 100%;
+      padding: 12px 15px;
+      margin-top: 5px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      transition: 0.3s;
+      font-size: 16px;
+    }
+
+    input:focus, select:focus {
+      border-color: #6C63FF;
+      box-shadow: 0 0 5px rgba(108,99,255,0.5);
+      outline: none;
+    }
+
+    /* BOTÓN */
+    button[type="submit"] {
+      width: 100%;
+      padding: 15px;
+      background: #6C63FF;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      font-size: 18px;
+      font-weight: 600;
+      cursor: pointer;
+      margin-top: 20px;
+      transition: 0.3s;
+    }
+
+    button[type="submit"]:hover {
+      background: #5952d4;
+      transform: translateY(-2px);
+    }
+
+    /* MENSAJE */
+    .mensaje {
+      margin-top: 20px;
+      padding: 12px;
+      background: #d4edda;
+      color: #155724;
+      border-radius: 8px;
+      text-align: center;
+      font-weight: bold;
+      font-size: 16px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+    }
+
+    /* RESPONSIVE */
+    @media(max-width: 480px){
+      #seccionFormulario {
+        padding: 30px 20px;
+      }
+      h1 { font-size: 24px; }
+      h2 { font-size: 18px; }
+    }
+
+  </style>
+</head>
+<body>
+  <section id="seccionFormulario">
+    <h1>Registro de Asistencia</h1>
+    <form id="formAsistencia">
+      <h2>Confirma tu Asistencia</h2>
+      <label>Nombre:
+        <input type="text" id="nombre" required>
+      </label>
+      <label>Correo:
+        <input type="email" id="email" required>
+      </label>
+      <label>Matrícula:
+        <input type="text" id="matricula" required>
+      </label>
+      <label>Grupo:
+        <select id="grupo" required>
+          <option value="">Seleccione</option>
+          <option value="Grupo A">Grupo A</option>
+          <option value="Grupo B">Grupo B</option>
+          <option value="Grupo C">Grupo C</option>
+          <option value="Grupo D">Grupo D</option>
+        </select>
+      </label>
+      <label>Opinión sobre la conferencia:
+        <select id="opinion" required>
+          <option value="">Seleccione</option>
+          <option value="Buena">Buena</option>
+          <option value="Regular">Regular</option>
+          <option value="Mala">Mala</option>
+        </select>
+      </label>
+      <button type="submit">Registrar</button>
+      <p class="mensaje" id="mensajeGracias" style="display:none;">✅ ¡Asistencia confirmada!</p>
+    </form>
+  </section>
+
+<script>
+const STORAGE_KEY = 'asistencias_link';
+
+function leer() { 
+    return JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); 
+}
+
+function guardar(o) { 
+    const arr = leer(); 
+    arr.push(o); 
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(arr)); 
+}
+
+document.getElementById('formAsistencia').addEventListener('submit', e => {
+  e.preventDefault();
+  
+  const nombre = document.getElementById('nombre').value.trim();
+  const email = document.getElementById('email').value.trim();
+  const matricula = document.getElementById('matricula').value.trim();
+  const grupo = document.getElementById('grupo').value;
+  const opinion = document.getElementById('opinion').value;
+
+  if (!nombre || !email || !matricula || !grupo || !opinion) {
+    alert("Completa todos los campos");
+    return;
+  }
+  
+  guardar({nombre, email, matricula, grupo, opinion, fecha: new Date().toISOString()}); 
+
+  document.getElementById('mensajeGracias').style.display = 'block';
+  setTimeout(() => { 
+      document.getElementById('mensajeGracias').style.display = 'none'; 
+  }, 3000);
+  e.target.reset();
+});
+</script>
+</body>
+</html>
